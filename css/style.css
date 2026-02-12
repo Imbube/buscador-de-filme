@@ -1,0 +1,225 @@
+/* Importando as fontes */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    /* Paleta Dark SaaS / Liquid Metal */
+    --bg-main: #0b0f14;       /* Fundo quase preto */
+    --bg-card: #121826;       /* Fundo dos elementos */
+    --verde: #1db954;         /* Seu verde original */
+    --ciano: #22d3ee;         /* Acento novo */
+    --borda-suave: rgba(255, 255, 255, 0.08);
+    --texto-main: #E6EAF2;
+    --texto-sec: rgba(230, 234, 242, 0.75);
+    --vidro: rgba(18, 24, 38, 0.7); /* Para efeito glass */
+}
+
+body {
+    font-family: 'Merriweather', serif; /* Fonte principal pedida */
+    background-color: var(--bg-main);
+    color: var(--texto-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+/* Títulos e botões ficam melhor com Sans-serif (Poppins) para contraste */
+h1, h2, h3, button, input, nav a {
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+    width: 100%;
+    box-sizing: border-box; /* Garante que padding não estoure a largura */
+}
+
+/* --- HEADER GLASS --- */
+.header {
+    background-color: var(--vidro);
+    backdrop-filter: blur(12px); /* O efeito de vidro embaçado */
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(29, 185, 84, 0.2); /* Borda verde sutil */
+    position: sticky; /* Opcional: mantém o header fixo ao rolar */
+    top: 0;
+    z-index: 100;
+}
+
+.header-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem; /* Evita que itens colem no mobile */
+}
+
+.logo span {
+    color: var(--verde);
+    text-shadow: 0 0 10px rgba(29, 185, 84, 0.4); /* Brilho neon */
+}
+
+.menu {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--texto-sec);
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.menu a:hover {
+    color: var(--verde);
+    text-shadow: 0 0 8px var(--verde);
+}
+
+/* --- PESQUISA --- */
+.pesquisa-section {
+    margin: 3rem 0;
+}
+
+.pesquisa-conteudo {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+}
+
+.pesquisa-conteudo input {
+    width: 100%;
+    max-width: 500px;
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    border: 1px solid var(--borda-suave);
+    background: var(--bg-card);
+    color: var(--texto-main);
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.pesquisa-conteudo input:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 15px rgba(29, 185, 84, 0.15);
+}
+
+.pesquisa-button {
+    background: linear-gradient(135deg, var(--verde), #158a3e);
+    border: none;
+    width: 50px; /* Levemente maior */
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(29, 185, 84, 0.3);
+    flex-shrink: 0; /* Impede o botão de esmagar */
+}
+
+/* Ação do botão com animação corrigida */
+.pesquisa-button:hover {
+    transform: scale(1.1);
+    animation: trocacor 2s infinite alternate; /* Loop suave de vai e volta */
+}
+
+.pesquisa-button img {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1); /* Garante que a lupa fique branca */
+}
+
+/* --- GRID DE FILMES (LAYOUT CORRIGIDO) --- */
+.filmesGrid {
+    display: grid;
+    /* Mágica do Grid: cria colunas automáticas de no mínimo 200px */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+/* Estilo dos Cards (gerados pelo JS) */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda-suave);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 2/3; /* Garante formato poster de cinema */
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 1rem 1rem 0.5rem;
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--verde);
+}
+
+.card p {
+    padding: 0 1rem 1.5rem;
+    font-size: 0.9rem;
+    color: var(--texto-sec);
+    line-height: 1.5;
+}
+
+/* --- FOOTER --- */
+.footer {
+    margin-top: auto;
+    background-color: var(--bg-card);
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--borda-suave);
+    font-size: 0.9rem;
+    color: var(--texto-sec);
+}
+
+/* --- ANIMAÇÃO CORRIGIDA --- */
+/* Agora muda o fundo e a sombra, criando efeito de pulso neon */
+@keyframes trocacor {
+    0% {
+        background-color: var(--verde);
+        box-shadow: 0 0 10px var(--verde);
+    }
+    100% {
+        background-color: var(--ciano);
+        box-shadow: 0 0 25px var(--ciano), 0 0 5px white;
+    }
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 600px) {
+    .header-conteudo {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .pesquisa-conteudo input {
+        width: 100%; /* Ocupa tudo no mobile */
+    }
+
+    .filmesGrid {
+        /* No mobile, força uma coluna centralizada */
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+    }
+}
